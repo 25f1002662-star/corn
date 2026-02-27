@@ -1,27 +1,12 @@
-name: Daily Update by 25f1002662@ds.study.iitm.ac.in
+- name: Set up Git user
+  run: |
+    git config --global user.name "github-actions[bot]"
+    git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-on:
-  schedule:
-    - cron: '0 22 * * *'  # Runs daily at 10:00 PM UTC (pick any specific hour/minute, like 22:00)
-  workflow_dispatch:      # Lets you trigger manually for testing
-
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update timestamp file by 25f1002662@ds.study.iitm.ac.in
-        run: |
-          echo "Last updated: $(date -u)" > status.txt
-
-      - name: Commit changes
-        run: |
-          git config user.name "Daily Bot"
-          git config user.email "25f1002662@ds.study.iitm.ac.in"
-          git add status.txt
-          git commit -m "Daily automated update: $(date -u)"
-          git push
+- name: Commit changes
+  run: |
+    git add .
+    git commit -m "Daily automated update: $(date)"
+    git push https://<PAT>@github.com/25f1002662-star/corn.git HEAD:main
+  env:
+    PAT: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
